@@ -212,4 +212,219 @@ footer{text-align:center;color:#78998c;font-size:11px;line-height:1.6;padding:22
 })();
 </script>
 </body>
+</html><!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b18">
+<meta name="description" content="Baypey — демонстрационный интерфейс обмена и международных выплат">
+<title>Baypey — финансовая платформа</title>
+<style>
+:root{--bg:#071b18;--surface:#0d2822;--surface2:#12372e;--line:#245548;--gold:#e7ce7a;--gold2:#f5e7b2;--text:#f4f8f5;--muted:#a9c1b8;--green:#3bb987;--red:#e47e78;--shadow:0 18px 45px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#174c3c 0,#071b18 55%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:980px;margin:auto;padding:18px 16px 46px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 2px 22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#f5e7b2,#c9a94e);color:#142c24;display:grid;place-items:center;font-weight:950;font-size:23px;box-shadow:0 5px 20px #d9bd6540}.brandname{font-weight:900;font-size:25px;letter-spacing:.4px}.brandname span{color:var(--gold)}.tagline{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}.topright{display:flex;gap:8px;align-items:center}.uidpill,.status{border:1px solid var(--line);background:#0b2821;border-radius:999px;padding:9px 12px;color:var(--muted);font-size:12px}.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--gold);border-radius:13px;width:42px;height:42px;font-size:18px}
+.hero{padding:25px 24px;border:1px solid #527b5d66;border-radius:25px;background:linear-gradient(120deg,#164a39,#0b2a23 75%);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #e7ce7a25;border-radius:50%;right:-55px;top:-90px;box-shadow:0 0 0 24px #e7ce7a0c,0 0 0 50px #e7ce7a08}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,39px);line-height:1.12;margin:10px 0}.hero p{color:#c3d7cf;line-height:1.55;max-width:620px;margin:0}.herofoot{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.chip{font-size:12px;padding:8px 11px;border:1px solid #ffffff24;background:#ffffff0b;border-radius:999px;color:#e8eee9}
+.tabs{display:flex;gap:8px;overflow:auto;padding:18px 0 6px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#0b2821;color:var(--muted);font-weight:700}.tab.active{background:var(--gold);border-color:var(--gold);color:#17271f}
+.panel{background:linear-gradient(145deg,#10352b,#0a241e);border:1px solid var(--line);border-radius:22px;padding:21px;margin:14px 0;box-shadow:0 10px 28px #0002}.panel h2{font-size:20px;margin:0 0 16px;color:var(--gold2)}.panel h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.55;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;min-height:47px;border:1px solid #326553;background:#071e19;color:var(--text);border-radius:12px;padding:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7ce7a1c}.field input::placeholder{color:#78988b}
+.countries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.country{min-height:86px;background:#09231d;border:1px solid #2a5a49;border-radius:15px;color:var(--text);padding:12px 8px;text-align:center}.country .flag{font-size:27px;display:block;margin-bottom:6px}.country strong{font-size:13px}.country.active{border:2px solid var(--gold);background:#174433;box-shadow:0 0 0 3px #e7ce7a15}
+.amountbox{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.amount{background:#08231d;border:1px solid #2b5a49;border-radius:16px;padding:15px}.amount label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.amount input{background:transparent;border:0;color:var(--text);font-size:25px;font-weight:800;width:100%;outline:none;min-width:0}.currency{font-size:11px;color:var(--gold);font-weight:800}.swap{font-size:24px;color:var(--gold)}
+.summary{background:#071e19;border:1px solid #2a5748;border-radius:15px;padding:14px;margin-top:13px}.sumrow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #ffffff12;font-size:13px}.sumrow:last-child{border:0}.sumrow span{color:var(--muted)}.sumrow b{text-align:right}.commission{color:var(--gold2)!important}
+.btn{border:0;border-radius:13px;padding:14px 17px;font-weight:800;background:linear-gradient(135deg,#f4e3a3,#d4b75c);color:#18291f;width:100%;margin-top:14px;box-shadow:0 8px 20px #d6b95a20}.btn.secondary{background:#174536;border:1px solid #39745d;color:var(--text);box-shadow:none}.btn.danger{background:#542b29;color:#ffe5e1;border:1px solid #98514a;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{border:1px solid #806b35;background:#3a321d55;color:#f3e4b0;border-radius:13px;padding:12px;font-size:12px;line-height:1.55;margin-top:13px}.success{border-color:#287e5e;background:#123d30;color:#b8f0d4}.hidden{display:none!important}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.step{padding:11px 8px;border:1px solid var(--line);border-radius:12px;background:#08231d;text-align:center;color:var(--muted);font-size:11px}.step b{display:block;color:var(--gold);font-size:17px;margin-bottom:4px}
+.tx{border:1px solid #285343;background:#09231d;border-radius:14px;padding:14px;margin:9px 0}.txhead{display:flex;justify-content:space-between;gap:12px;align-items:center}.txid{font-size:11px;color:var(--muted)}.badge{font-size:10px;border-radius:999px;padding:6px 9px;background:#514323;color:#f4dfa0}.badge.ok{background:#164c37;color:#b9f0d1}.badge.wait{background:#4b3822;color:#f5d9a0}
+.adminrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.divider{height:1px;background:#ffffff17;margin:16px 0}.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+.modalback{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:10}.modal{width:min(480px,100%);background:#0d2c24;border:1px solid var(--line);border-radius:22px;padding:22px;max-height:90vh;overflow:auto}.modal h2{margin:0 0 14px;color:var(--gold2)}.close{float:right;background:transparent;border:0;color:var(--muted);font-size:24px}
+footer{text-align:center;color:#78998c;font-size:11px;line-height:1.6;padding:22px 8px}
+@media(max-width:560px){.app{padding:12px 12px 35px}.top{align-items:flex-start}.uidpill{font-size:10px;padding:8px}.hero{padding:21px 18px}.panel{padding:17px;border-radius:18px}.countries{gap:7px}.country{min-height:78px}.country strong{font-size:11px}.grid{grid-template-columns:1fr}.amountbox{gap:6px}.amount{padding:12px 9px}.amount input{font-size:21px}.steps{gap:5px}.step{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="mark">B</div><div><div class="brandname">bay<span>pey</span></div><div class="tagline">Exchange • Transfer • Control</div></div></div>
+    <div class="topright"><span class="uidpill" id="uidLabel">UID: гость</span><button class="iconbtn" id="profileBtn" aria-label="Профиль">♙</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Финансовая платформа Baypey</div>
+    <h1>Обмен. Контроль. Прозрачность.</h1>
+    <p>Сначала обменяйте USDT на внутренний баланс в USD, затем оформите выплату в доступную страну. Каждая заявка получает свой номер и статус.</p>
+    <div class="herofoot"><span class="chip">✓ История операций</span><span class="chip">✓ Проверка администратором</span><span class="chip">✓ Комиссия обмена 1%</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tab active" data-tab="exchange">Обмен</button>
+    <button class="tab" data-tab="payout">Выплата</button>
+    <button class="tab" data-tab="history">История</button>
+    <button class="tab" data-tab="help">Поддержка</button>
+    <button class="tab" data-tab="admin">Администратор</button>
+  </nav>
+
+  <main>
+    <section id="view-exchange">
+      <div class="panel">
+        <h2>01. Обмен USDT на USD</h2>
+        <div class="amountbox">
+          <div class="amount"><label>Вы отдаёте</label><input id="usdtAmount" type="number" min="0" step="0.01" value="100" inputmode="decimal"><span class="currency">USDT</span></div>
+          <div class="swap">⇄</div>
+          <div class="amount"><label>Получаете до комиссии</label><div style="font-size:25px;font-weight:800" id="usdGross">100.00</div><span class="currency">USD</span></div>
+        </div>
+        <div class="summary">
+          <div class="sumrow"><span>Сумма обмена</span><b id="grossRow">100.00 USD</b></div>
+          <div class="sumrow"><span>Комиссия Baypey (1%)</span><b class="commission" id="feeRow">1.00 USD</b></div>
+          <div class="sumrow"><span>К зачислению на внутренний баланс</span><b id="netRow">99.00 USD</b></div>
+        </div>
+        <div class="notice">Комиссия 1% рассчитывается от суммы обмена. В этой демонстрации курс USDT/USD условно принят 1:1. Перед запуском реальные курсы, правила проверки и платёжная инфраструктура должны быть подключены отдельно.</div>
+        <button class="btn" id="exchangeBtn">Создать заявку на обмен</button>
+      </div>
+      <div class="panel">
+        <h2>02. Пополнение USDT</h2>
+        <div class="steps"><div class="step"><b>1</b>Создайте заявку</div><div class="step"><b>2</b>Получите реквизиты</div><div class="step"><b>3</b>Дождитесь проверки</div></div>
+        <div class="field"><label>Сеть перевода</label><select id="network"><option value="TRC20">TRON (TRC20)</option><option value="ERC20">Ethereum (ERC20)</option><option value="BEP20">BNB Smart Chain (BEP20)</option></select></div>
+        <p class="small">Адрес кошелька здесь намеренно не указан. Его нужно добавить после выбора и проверки реальной платёжной схемы. Не отправляйте средства на демонстрационные реквизиты.</p>
+      </div>
+    </section>
+
+    <section id="view-payout" class="hidden">
+      <div class="panel">
+        <h2>03. Получение средств в стране</h2>
+        <div class="summary"><div class="sumrow"><span>Доступный внутренний баланс</span><b id="balanceLabel">0.00 USD</b></div><div class="sumrow"><span>UID клиента</span><b id="payoutUid">—</b></div></div>
+        <p class="small">Выплата оформляется только из внутреннего USD-баланса после завершённого обмена. USDT напрямую на реквизиты получателя не отправляются.</p>
+        <h3 style="margin-top:18px">Выберите страну получения</h3>
+        <div class="countries" id="countryChoices">
+          <button class="country active" data-country="tm"><span class="flag">🇹🇲</span><strong>Туркменистан</strong></button>
+          <button class="country" data-country="ru"><span class="flag">🇷🇺</span><strong>Россия</strong></button>
+          <button class="country" data-country="cn"><span class="flag">🇨🇳</span><strong>Китай</strong></button>
+          <button class="country" data-country="tr"><span class="flag">🇹🇷</span><strong>Турция</strong></button>
+          <button class="country" data-country="pl"><span class="flag">🇵🇱</span><strong>Польша</strong></button>
+          <button class="country" data-country="ge"><span class="flag">🇬🇪</span><strong>Грузия</strong></button>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <div class="field" id="regionField"><label>Область Туркменистана</label><select id="region"><option>Ахал велаяты</option><option>Балкан велаяты</option><option>Дашогуз велаяты</option><option>Лебап велаяты</option><option>Мары велаяты</option></select></div>
+          <div class="field"><label>Сумма выплаты, USD</label><input id="payoutAmount" type="number" min="1" step="0.01" placeholder="Например, 50" inputmode="decimal"></div>
+          <div class="field"><label>Имя получателя</label><input id="recipientName" placeholder="Как указано в банке"></div>
+          <div class="field"><label>Телефон получателя</label><input id="recipientPhone" type="tel" placeholder="+..."></div>
+          <div class="field" style="grid-column:1/-1"><label id="detailsLabel">Дополнительные реквизиты / примечание</label><input id="recipientDetails" placeholder="Банк, карта или нужные реквизиты"></div>
+        </div>
+        <div class="notice">Проверьте имя, номер телефона, страну и остальные реквизиты до отправки заявки. Если выплата уже выполнена по реквизитам, которые вы подтвердили, изменить получателя может быть невозможно. Никому не сообщайте пароль или коды подтверждения.</div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);margin-top:14px"><input type="checkbox" id="confirmDetails" style="margin-top:2px"> Я проверил(а) имя и реквизиты получателя и подтверждаю их правильность.</label>
+        <button class="btn" id="payoutBtn">Создать заявку на выплату</button>
+      </div>
+    </section>
+
+    <section id="view-history" class="hidden">
+      <div class="panel"><h2>История операций</h2><p class="small">Здесь отображаются тестовые заявки, созданные в этом браузере. В рабочей версии история будет храниться на защищённом сервере.</p><div id="historyList" class="empty">Пока операций нет.</div></div>
+    </section>
+
+    <section id="view-help" class="hidden">
+      <div class="panel"><h2>Поддержка Baypey</h2><p>Если вы впервые пользуетесь сервисом, не уверены в реквизитах или не понимаете статус заявки, обратитесь к поддержке до отправки средств.</p>
+        <div class="summary"><div class="sumrow"><span>Telegram поддержки</span><b>Контакт ещё не подключён</b></div><div class="sumrow"><span>Статус сервиса</span><b>Демонстрационная версия</b></div></div>
+        <div class="notice">Не переводите средства по сообщениям от неизвестных аккаунтов. Официальные контакты поддержки и реквизиты должны быть опубликованы в самом приложении после настройки.</div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="hidden">
+      <div class="panel"><h2>Панель администратора</h2><p class="small">Это только визуальный прототип. Доступ не защищён серверной авторизацией, поэтому не используйте его для управления реальными деньгами.</p>
+        <div class="summary"><div class="sumrow"><span>Всего заявок в этом браузере</span><b id="adminCount">0</b></div><div class="sumrow"><span>Ожидают проверки</span><b id="pendingCount">0</b></div></div>
+        <div id="adminList" class="empty">Заявок пока нет.</div>
+      </div>
+    </section>
+  </main>
+  <footer>Baypey • Демонстрационный интерфейс<br>Реальные переводы, хранение USDT, банковские интеграции, SMS и Telegram-уведомления пока не подключены.</footer>
+</div>
+
+<div id="profileModal" class="modalback hidden">
+  <div class="modal"><button class="close" id="closeModal">×</button><h2>Профиль клиента</h2>
+    <p class="small">Для теста создайте локальный профиль. В рабочей версии потребуется серверная регистрация и проверка пользователя.</p>
+    <div class="field"><label>Ваше имя</label><input id="userName" placeholder="Имя и фамилия"></div>
+    <div class="field" style="margin-top:12px"><label>Телефон для связи</label><input id="userPhone" type="tel" placeholder="+..."></div>
+    <button class="btn" id="saveProfile">Сохранить профиль</button>
+    <p class="small" id="profileInfo"></p>
+  </div>
+</div>
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f1e1a1;color:#17271f;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:800;box-shadow:var(--shadow);display:none;z-index:20;max-width:90%;text-align:center"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const countries = {
+    tm:{name:"Туркменистан",details:"Реквизиты получателя / банк / карта",region:true},
+    ru:{name:"Россия",details:"Номер телефона для СБП и название банка",region:false},
+    cn:{name:"Китай",details:"Название банка, номер банковского счёта и данные получателя",region:false},
+    tr:{name:"Турция",details:"Банк, IBAN и дополнительные данные",region:false},
+    pl:{name:"Польша",details:"Банк, IBAN и дополнительные данные",region:false},
+    ge:{name:"Грузия",details:"Банк, номер счёта и дополнительные данные",region:false}
+  };
+  const state={uid:"BP-"+Math.random().toString(36).slice(2,8).toUpperCase(),name:"",phone:"",balance:0,selected:"tm",orders:[]};
+  const money=n=>(Number(n)||0).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2800)}
+  function updateExchange(){
+    const amount=Math.max(0,Number($("usdtAmount").value)||0),fee=amount*.01,net=amount-fee;
+    $("usdGross").textContent=money(amount);$("grossRow").textContent=money(amount)+" USD";$("feeRow").textContent=money(fee)+" USD";$("netRow").textContent=money(net)+" USD";
+  }
+  function updateProfile(){
+    $("uidLabel").textContent="UID: "+(state.name?state.uid:"гость");
+    $("payoutUid").textContent=state.uid;$("balanceLabel").textContent=money(state.balance)+" USD";
+  }
+  function setCountry(code){
+    state.selected=code;
+    document.querySelectorAll("[data-country]").forEach(b=>b.classList.toggle("active",b.dataset.country===code));
+    $("regionField").classList.toggle("hidden",!countries[code].region);
+    $("detailsLabel").textContent=countries[code].details;
+    $("recipientDetails").placeholder=countries[code].details;
+  }
+  function addOrder(type,data){
+    const order={id:"BP-"+Date.now().toString().slice(-8),type,status:"Ожидает проверки",date:new Date().toLocaleString("ru-RU"),...data};
+    state.orders.unshift(order);render();return order;
+  }
+  function render(){
+    $("historyList").innerHTML=state.orders.length?state.orders.map(o=>`<div class="tx"><div class="txhead"><b>${o.type==="exchange"?"Обмен USDT → USD":"Выплата • "+o.country}</b><span class="badge ${o.status==="Выполнено"?"ok":"wait"}">${o.status}</span></div><div class="txid">${o.id} • ${o.date}</div><div class="sumrow"><span>Сумма</span><b>${money(o.amount)} ${o.type==="exchange"?"USDT":"USD"}</b></div>${o.type==="payout"?`<div class="sumrow"><span>Получатель</span><b>${escapeHtml(o.recipient)}</b></div>`:""}</div>`).join(""):'<div class="empty">Пока операций нет.</div>';
+    $("adminCount").textContent=state.orders.length;
+    $("pendingCount").textContent=state.orders.filter(o=>o.status==="Ожидает проверки").length;
+    $("adminList").innerHTML=state.orders.length?state.orders.map(o=>`<div class="tx"><div class="txhead"><b>${o.type==="exchange"?"Обмен":"Выплата"} • ${o.id}</b><span class="badge ${o.status==="Выполнено"?"ok":"wait"}">${o.status}</span></div><p class="small">${o.type==="exchange"?"Заявка на обмен "+money(o.amount)+" USDT, к зачислению "+money(o.net)+" USD.":"Страна: "+o.country+"; сумма: "+money(o.amount)+" USD; получатель: "+escapeHtml(o.recipient)+"; телефон: "+escapeHtml(o.phone)+"."}</p><div class="adminrow"><span class="txid">${o.date}</span>${o.status==="Ожидает проверки"?`<button class="btn secondary" style="width:auto;margin:0;padding:9px 12px" data-confirm="${o.id}">Отметить выполненной (тест)</button>`:""}</div></div>`).join(""):'<div class="empty">Заявок пока нет.</div>';
+    document.querySelectorAll("[data-confirm]").forEach(b=>b.addEventListener("click",()=>{const o=state.orders.find(x=>x.id===b.dataset.confirm);if(o){o.status="Выполнено";render();toast("Статус изменён только в демоверсии");}}));
+    updateProfile();
+  }
+  function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+    document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+    $("view-"+b.dataset.tab).classList.remove("hidden");
+    if(b.dataset.tab==="history"||b.dataset.tab==="admin")render();
+  }));
+  $("usdtAmount").addEventListener("input",updateExchange);
+  $("exchangeBtn").addEventListener("click",()=>{
+    const amount=Number($("usdtAmount").value);
+    if(!state.name){$("profileModal").classList.remove("hidden");toast("Сначала создайте профиль");return;}
+    if(!amount||amount<=0){toast("Введите корректную сумму");return;}
+    const net=amount*.99;
+    addOrder("exchange",{amount,fee:amount*.01,net});
+    toast("Тестовая заявка на обмен создана");
+    document.querySelector('[data-tab="history"]').click();
+  });
+  document.querySelectorAll("#countryChoices [data-country]").forEach(b=>b.addEventListener("click",()=>setCountry(b.dataset.country)));
+  $("payoutBtn").addEventListener("click",()=>{
+    const amount=Number($("payoutAmount").value),name=$("recipientName").value.trim(),phone=$("recipientPhone").value.trim();
+    if(!state.name){$("profileModal").classList.remove("hidden");toast("Сначала создайте профиль");return;}
+    if(!amount||amount<=0||amount>state.balance){toast("Недостаточно внутреннего USD-баланса или неверная сумма");return;}
+    if(!name||!phone||!$("confirmDetails").checked){toast("Заполните данные и подтвердите реквизиты");return;}
+    addOrder("payout",{amount,country:countries[state.selected].name,region:countries[state.selected].region?$("region").value:"",recipient:name,phone,details:$("recipientDetails").value});
+    state.balance-=amount;render();toast("Тестовая заявка на выплату создана");
+    document.querySelector('[data-tab="history"]').click();
+  });
+  $("profileBtn").addEventListener("click",()=>$("profileModal").classList.remove("hidden"));
+  $("closeModal").addEventListener("click",()=>$("profileModal").classList.add("hidden"));
+  $("saveProfile").addEventListener("click",()=>{
+    const name=$("userName").value.trim(),phone=$("userPhone").value.trim();
+    if(!name||!phone){toast("Укажите имя и телефон");return;}
+    state.name=name;state.phone=phone;$("profileModal").classList.add("hidden");updateProfile();toast("Профиль создан в этом браузере");
+  });
+  updateExchange();updateProfile();setCountry("tm");
+})();
+</script>
+</body>
 </html>
+
